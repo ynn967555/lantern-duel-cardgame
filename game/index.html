@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duel — a tiny card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="Lantern Duel card game">
+  <section id="title-screen" class="screen">
+    <div class="lanterns" aria-hidden="true"><span>◆</span><span>●</span><span>▲</span><span>★</span></div>
+    <h1>Lantern Duel</h1>
+    <p class="tagline">Out-light the Keeper. Chain suits, guard your flame, spend your sparks wisely.</p>
+    <div class="howto">
+      <p><b>◆ Ember</b> hits hard &nbsp; <b>● Tide</b> shields &nbsp; <b>▲ Leaf</b> heals &nbsp; <b>★ Star</b> draws</p>
+      <p>Play a card of the same suit as your last card to build a <b>Chain +2</b>. Keys <b>1–5</b> play cards, <b>Enter</b> ends your turn.</p>
+    </div>
+    <button id="start-btn" class="big-btn">▶ Start the duel</button>
+    <p class="tiny">First to dim the other's lantern from 30 to 0 wins.</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="scorebar">
+      <div class="fighter" id="foe-box">
+        <span class="avatar foe-avatar">☾</span>
+        <div><div class="name">The Keeper</div><div class="hpbar"><i id="foe-hp-fill"></i></div></div>
+        <strong id="foe-hp">30</strong>
+        <span class="shield" id="foe-shield">🛡 0</span>
+      </div>
+      <div id="turn-banner">Your turn</div>
+      <div class="fighter" id="you-box">
+        <span class="avatar you-avatar">☀</span>
+        <div><div class="name">You</div><div class="hpbar"><i id="you-hp-fill"></i></div></div>
+        <strong id="you-hp">30</strong>
+        <span class="shield" id="you-shield">🛡 0</span>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+
+    <div id="middle">
+      <div id="intent" title="What the Keeper plans next">Keeper plans: <b id="intent-text">—</b></div>
+      <div id="played-zone" aria-live="polite"></div>
+      <div id="log" aria-live="polite">The lanterns are lit.</div>
+    </div>
+
+    <div id="your-hand" class="hand your-hand" aria-label="Your hand"></div>
+
+    <footer id="controls">
+      <span id="energy" title="Sparks to spend this turn">✦✦✦</span>
+      <span id="chain">Chain ×0</span>
+      <span id="deck-count">Deck 24</span>
+      <button id="end-turn-btn" class="big-btn small">End turn ⏎</button>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div id="end-art" aria-hidden="true">☀</div>
+    <h1 id="end-title">You win!</h1>
+    <p id="end-text" class="tagline"></p>
+    <p id="end-stats" class="howto"></p>
+    <button id="again-btn" class="big-btn">↻ Duel again</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
